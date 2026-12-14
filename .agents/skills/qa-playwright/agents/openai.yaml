@@ -1,0 +1,7 @@
+interface:
+  display_name: "QA 4 · Automação Playwright"
+  short_description: "Automatiza fluxos principais por módulo com Playwright."
+  default_prompt: "Use $qa-playwright neste repositório seguindo o contrato e registrando os artefatos em qa_docs."
+
+policy:
+  allow_implicit_invocation: false

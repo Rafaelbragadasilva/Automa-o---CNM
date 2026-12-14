@@ -1,0 +1,7 @@
+interface:
+  display_name: "QA 1 · Código e ambiente"
+  short_description: "Analisa o código e prepara o ambiente local de QA."
+  default_prompt: "Use $qa-code-analysis neste repositório seguindo o contrato e registrando os artefatos em qa_docs."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,19 @@
+{
+  "name": "cnm-borba",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "QA automatizado - Central de Matriculas / Rede Educacional - CNM Borba",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report",
+    "tsc": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

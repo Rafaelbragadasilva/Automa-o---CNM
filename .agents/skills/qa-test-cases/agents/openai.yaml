@@ -1,0 +1,7 @@
+interface:
+  display_name: "QA 3 · Casos de teste QARA"
+  short_description: "Cria suites CSV com CRUD e matriz de cobertura."
+  default_prompt: "Use $qa-test-cases neste repositório seguindo o contrato e registrando os artefatos em qa_docs."
+
+policy:
+  allow_implicit_invocation: false

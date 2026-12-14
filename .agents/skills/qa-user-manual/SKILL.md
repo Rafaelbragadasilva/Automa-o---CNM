@@ -1,0 +1,25 @@
+---
+name: qa-user-manual
+description: Analisa ou cria manual para o usuário final, por módulos e fluxos com nomes amigáveis, explicações de tela e screenshots reais em qa_docs. Consulta a base do projeto qa-knowledge. Use somente para análise ou criação de manual solicitada.
+---
+
+# Manual para o usuário final
+
+Leia [o contrato comum](references/contrato.md) e [a base do projeto](references/qa-knowledge.md). Consulte inventário, contexto e manual existentes quando disponíveis, dev_notes opcional e `qa-knowledge`, sem gerar as entradas ausentes. O manual e as imagens permanecem em `qa_docs`. O destinatário opera o sistema; conhecimento de código, API ou infraestrutura não pode ser necessário para entender o manual.
+
+## Limite obrigatório desta skill
+
+Execute somente esta etapa e os módulos/entregáveis pedidos pelo usuário. Instalar ou ler uma skill não autoriza executar outra. Entradas de etapas anteriores podem ser lidas, mas sua ausência não autoriza produzi-las; use as demais fontes disponíveis e informe a limitação. Não gere artefatos de etapas posteriores, não reescreva saídas de outra etapa e não crie arquivos vazios para preencher a estrutura. Restrições explícitas como "somente CSV" limitam os entregáveis; mantenha apenas os registros comuns obrigatórios de execução/pipeline. Se várias etapas forem explicitamente pedidas, execute só essas e na ordem das dependências.
+
+Antes de redigir o inventário, manual ou casos, leia [a orientação para dev_notes](references/dev-notes.md) e consulte o arquivo se encontrado; sua ausência não bloqueia a etapa.
+
+1. Procure manual existente, registre origem/versão e confronte com inventário e aplicação. Preserve o original. Crie/consolide qa_docs/manual/user-manual.md. Fontes, revisão de código, inferências e detalhes técnicos ficam em manual-analysis.md e coverage.json, não no texto principal.
+2. Para cada módulo, use o nome da interface e explique finalidade, público/perfis, acesso pelo menu e o que existe na tela. Ao apresentar elementos pela primeira vez, explique campos/formatos, filtros, colunas, indicadores, abas, ícones, botões, estados e ações: o que significam, para que servem e quando podem ser usados. Não apenas enumere rótulos; elementos comuns podem remeter à explicação anterior, elementos específicos precisam de descrição própria. Não invente função de ícone, regra ou mensagem.
+3. Liste os fluxos disponíveis e detalhe cada objetivo com nome amigável: `Criar Fiscalização`, `Consultar Fiscalização`, `Editar Fiscalização`, `Inativar Fiscalização`, quando existirem. `Fluxo de Criar Fiscalização` é adequado; `/minhas-fiscalizacoes/criar` não é título nem instrução de navegação. Use perfis reais e permissões verificadas, sem presumir hierarquia.
+4. Cada fluxo contém objetivo, pré-requisitos de negócio, passos curtos com rótulos da UI, resultado visível e orientações de cancelamento/erros pertinentes. Ex.: `Fiscalização já criada e disponível para edição`. Não exponha fixtures, SQL, endpoints, variáveis ou estrutura do repositório no manual. Acesso usa `[preencher_ambiente]` se não houver endereço hospedado informado, conforme contrato.
+5. Capture screenshots reais: visão geral de cada módulo e telas/estados essenciais de cada fluxo, incluindo confirmação/mensagem quando útil. Embuta imagens no Markdown junto à explicação, com caminho relativo ao manual, legenda e referência de figura no texto. Não entregue apenas lista de arquivos ou galeria solta. Se solicitado DOCX/PDF, incorpore as imagens e confira renderização usando a skill de formato disponível.
+6. Use dados sintéticos, imagens legíveis e área relevante, sem segredos ou barra do navegador. Anotações não podem alterar o comportamento retratado; preserve original técnico. Uma imagem pode servir a mais de um fluxo com referência explícita. Imagens ficam em qa_docs/manual/images/<run-id>; quando houver capturas, manual/evidence-index.json informa módulo, fluxo, etapa/estado, arquivo, data, perfil e ambiente real. Captura local ilustra a UI, não comprova ambiente hospedado.
+7. Valide fluxos e CRUD autorizados pela UI. Se não conseguir acessar/capturar, comunique bloqueio e entregue rascunho parcial com imagens/fluxos faltantes identificados; não fabrique screenshots nem apresente mockup como evidência. Não declare concluído um requisito de imagem com um marcador de pendência.
+8. Faça revisão editorial: usuário sem código consegue localizar módulo, entender elementos e concluir fluxos? Confira figuras incorporadas, links resolvidos, nomes amigáveis, ausência de jargão e ambiente documental. No anexo técnico, registre por seção verified_ui, documented, inferred_from_code ou unavailable; conteúdo não verificado também precisa de aviso claro junto à orientação correspondente. Não declare manual completo enquanto módulos/fluxos/imagens exigidos estiverem pendentes.
+
+Entregue user-manual.md, manual-analysis.md, coverage.json e imagens. Coverage relaciona módulo, elementos, fluxos, perfis, figuras e lacunas. Atualize pipeline/logs; não gere casos ou automação nesta etapa.

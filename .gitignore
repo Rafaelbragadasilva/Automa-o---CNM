@@ -1,0 +1,29 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+*.log
+.env
+.env.*
+!.env.example
+
+# Artefatos locais da exploracao (contem dados do ambiente e vendor JS)
+qa/bundles/
+qa/bundles2/
+qa/dumps/
+qa/screenshots/
+
+# Local browser profiles and generated execution artifacts
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+tmp/
+output/
+qa_docs/runs/
+qa_docs/**/*.pdf
+qa_docs/**/*.png
+qa_docs/pipeline.json
+qa_docs/reports/version-1.3-closeout/
